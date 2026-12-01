@@ -74,3 +74,6 @@ desktop.ini
 *.suo
 *.user
 *.swp
+
+# Local editor / agent tooling
+/.claude/

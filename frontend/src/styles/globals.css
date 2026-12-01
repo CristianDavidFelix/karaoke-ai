@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #08080f;
+    --bg-secondary: #0f0f1a;
+    --bg-tertiary: #1a1a2e;
+    --bg-glass: rgba(255, 255, 255, 0.04);
+    --bg-glass-strong: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-medium: rgba(255, 255, 255, 0.12);
+    --border-accent: rgba(88, 80, 255, 0.4);
+    --text-primary: #f0f0fc;
+    --text-secondary: rgba(240, 240, 252, 0.6);
+    --text-tertiary: rgba(240, 240, 252, 0.35);
+    --accent-purple: #5050ff;
+    --accent-pink: #ff3d9a;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-gold: #ffcc00;
+    --shadow-glow: 0 0 40px rgba(80, 80, 255, 0.2);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .glass-strong {
+    background: var(--bg-glass-strong);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--border-medium);
+  }
+
+  .neon-glow-purple {
+    box-shadow:
+      0 0 20px rgba(80, 80, 255, 0.5),
+      0 0 60px rgba(80, 80, 255, 0.2);
+  }
+
+  .neon-glow-pink {
+    box-shadow:
+      0 0 20px rgba(255, 61, 154, 0.5),
+      0 0 60px rgba(255, 61, 154, 0.2);
+  }
+
+  .neon-text-purple {
+    text-shadow:
+      0 0 10px rgba(80, 80, 255, 0.8),
+      0 0 30px rgba(80, 80, 255, 0.4);
+  }
+
+  .neon-text-pink {
+    text-shadow:
+      0 0 10px rgba(255, 61, 154, 0.8),
+      0 0 30px rgba(255, 61, 154, 0.4);
+  }
+
+  .gradient-brand {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #7c7cff, #ff3d9a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .song-card {
+    @apply glass rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer;
+    transform: translateZ(0);
+  }
+
+  .song-card:hover {
+    background: var(--bg-glass-strong);
+    border-color: var(--border-accent);
+    transform: translateY(-4px) translateZ(0);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm transition-all duration-200;
+    background: linear-gradient(135deg, #5050ff, #7c3aed);
+    box-shadow: 0 4px 20px rgba(80, 80, 255, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(80, 80, 255, 0.6);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-display font-semibold text-sm transition-all duration-200 glass;
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-glass-strong);
+    border-color: var(--border-accent);
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-xl text-xs font-body transition-all duration-200;
+    color: var(--text-tertiary);
+  }
+
+  .nav-item.active,
+  .nav-item:hover {
+    color: var(--text-primary);
+    background: var(--bg-glass);
+  }
+
+  .nav-item.active {
+    color: var(--accent-purple);
+  }
+
+  .lyrics-word {
+    @apply inline-block transition-all duration-100;
+  }
+
+  .lyrics-word.active {
+    color: var(--accent-purple);
+    text-shadow: 0 0 20px rgba(80, 80, 255, 0.8);
+    transform: scale(1.05);
+  }
+
+  .lyrics-word.sung {
+    color: var(--text-secondary);
+  }
+
+  .score-bar {
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+  }
+
+  .visualizer-bar {
+    background: linear-gradient(0deg, var(--accent-purple), var(--accent-pink));
+    border-radius: 2px 2px 0 0;
+    transform-origin: bottom;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .gpu {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}

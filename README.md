@@ -10,14 +10,22 @@
 ![Python](https://img.shields.io/badge/Python-3.10–3.12-3776AB?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-<!-- Demo GIF: replace with docs/screenshots/demo.gif once recorded -->
 <p align="center">
-  <img src="docs/screenshots/demo.gif" alt="Singing a song: lyrics, note highway and live score" width="800">
+  <img src="docs/screenshots/demo.gif" alt="A line of lyrics filling in yellow word by word while the live score and note highway update" width="800">
 </p>
 
-| Player | Score | Phone remote |
-|---|---|---|
-| ![Player](docs/screenshots/player.png) | ![Score screen](docs/screenshots/score.png) | ![Phone remote](docs/screenshots/remote.png) |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/player.png" alt="Player: word-by-word lyric wipe, note highway with the sung pitch, live score"></td>
+    <td width="50%"><img src="docs/screenshots/score.png" alt="Score screen: grade A, 76%, with effort, melody and pitch breakdown"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/library.png" alt="Song library with title-card covers"></td>
+    <td align="center"><img src="docs/screenshots/remote.png" alt="Phone remote in a mobile browser" width="240"></td>
+  </tr>
+</table>
+
+<sub>Screenshots use a demo library made for this README: invented song titles, original lyrics and synthetic audio, so no copyrighted music is shown. The score comes from the real scorer, fed a synthetic voice that drifts off some notes and skips a few words.</sub>
 
 ---
 

@@ -1,0 +1,13 @@
+{
+  "name": "karaoke-ai-electron",
+  "version": "1.0.0",
+  "description": "KaraokeAI Desktop Application",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^28.1.3"
+  }
+}

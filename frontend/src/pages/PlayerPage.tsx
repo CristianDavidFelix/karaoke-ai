@@ -474,7 +474,7 @@ export function PlayerPage() {
     return (
       <div className="fixed inset-0 bg-surface-950 flex flex-col items-center justify-center gap-4 px-8 text-center">
         <div className="font-display font-bold text-xl text-white">{song.title}</div>
-        <p className="font-body text-sm text-white/40 max-w-sm">
+        <p className="font-body text-sm text-white/60 max-w-sm">
           {song.status === 'archived'
             ? 'Esta canción está archivada y ya no tiene audio. Vuelve a agregarla para cantarla.'
             : song.status === 'error'
@@ -532,7 +532,7 @@ export function PlayerPage() {
         )}
         {lyricsData?.source === 'whisper' && showControls && (
           <div
-            className="rounded-xl px-3 py-2 text-[11px] font-body leading-snug text-white/45"
+            className="rounded-xl px-3 py-2 text-[11px] font-body leading-snug text-white/60"
             style={{ background: 'rgba(255,255,255,0.05)' }}
           >
             Letra transcrita por la IA. Si está mal, corrígela en la canción → Letra.
@@ -576,12 +576,12 @@ export function PlayerPage() {
             e.stopPropagation();
             nudgeLyrics(100);
           }}
-          className="w-7 h-7 glass rounded-lg flex items-center justify-center text-white/30 hover:text-white/70 transition-colors"
+          className="w-7 h-7 panel rounded-lg flex items-center justify-center text-white/55 hover:text-white/70 transition-colors"
           title="Letra antes (+100 ms). Se guarda para esta canción."
         >
           <ChevronLeft size={13} />
         </button>
-        <span className="text-white/20 text-xs font-mono leading-none">
+        <span className="text-white/50 text-xs font-mono leading-none">
           {audio.lyricsOffset > 0 ? `+${audio.lyricsOffset}` : audio.lyricsOffset}
         </span>
         <button
@@ -589,7 +589,7 @@ export function PlayerPage() {
             e.stopPropagation();
             nudgeLyrics(-100);
           }}
-          className="w-7 h-7 glass rounded-lg flex items-center justify-center text-white/30 hover:text-white/70 transition-colors"
+          className="w-7 h-7 panel rounded-lg flex items-center justify-center text-white/55 hover:text-white/70 transition-colors"
           title="Letra después (−100 ms). Se guarda para esta canción."
         >
           <ChevronRight size={13} />

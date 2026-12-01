@@ -127,7 +127,7 @@ export function SongDetailPage() {
 
   if (!song) {
     return (
-      <div className="h-full flex items-center justify-center text-white/40 font-body">No se encontró la canción.</div>
+      <div className="h-full flex items-center justify-center text-white/60 font-body">No se encontró la canción.</div>
     );
   }
 
@@ -167,8 +167,8 @@ export function SongDetailPage() {
               {thumbSrc ? (
                 <img src={thumbSrc} alt={song.title} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full gradient-brand flex items-center justify-center">
-                  <Music2 size={48} className="text-white/50" />
+                <div className="w-full h-full badge-sing flex items-center justify-center">
+                  <Music2 size={48} className="text-ink/60" />
                 </div>
               )}
             </motion.div>
@@ -185,10 +185,10 @@ export function SongDetailPage() {
                 {song.title}
               </h1>
               <p className="text-white/60 font-body text-lg mt-1">{song.artist || 'Artista desconocido'}</p>
-              {song.album && <p className="text-white/30 font-body text-sm mt-0.5">{song.album}</p>}
+              {song.album && <p className="text-white/55 font-body text-sm mt-0.5">{song.album}</p>}
 
               {/* Meta chips */}
-              <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-white/40 font-body">
+              <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-white/60 font-body">
                 {song.duration > 0 && (
                   <span className="flex items-center gap-1.5">
                     <Clock size={13} />
@@ -231,7 +231,7 @@ export function SongDetailPage() {
                 Dueto
               </Button>
             ) : song.status === 'processing' || song.status === 'pending' ? (
-              <div className="px-5 py-3 glass rounded-xl text-white/50 font-body text-sm min-w-[260px]">
+              <div className="px-5 py-3 panel rounded-xl text-white/50 font-body text-sm min-w-[260px]">
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 rounded-full border-2 border-brand-400 border-t-transparent animate-spin" />
                   <span className="flex-1 truncate">
@@ -240,7 +240,7 @@ export function SongDetailPage() {
                       : (live?.message ?? song.processing_error ?? 'Empezando…')}
                   </span>
                   {song.status === 'processing' && live && (
-                    <span className="font-mono text-xs text-white/40">{Math.round(live.progress * 100)}%</span>
+                    <span className="font-mono text-xs text-white/60">{Math.round(live.progress * 100)}%</span>
                   )}
                 </div>
                 {song.status === 'processing' && (
@@ -248,7 +248,7 @@ export function SongDetailPage() {
                 )}
               </div>
             ) : song.status === 'archived' ? (
-              <div className="px-5 py-3 glass rounded-xl text-white/50 font-body text-sm">
+              <div className="px-5 py-3 panel rounded-xl text-white/50 font-body text-sm">
                 Archivada: su audio se borró. Para cantarla, vuelve a agregarla.
               </div>
             ) : (
@@ -274,7 +274,7 @@ export function SongDetailPage() {
 
             {song.status === 'ready' && (
               <div
-                className="flex items-center gap-1 glass rounded-xl px-2 py-1"
+                className="flex items-center gap-1 panel rounded-xl px-2 py-1"
                 title="Baja el tono si la canción te queda aguda, súbelo si te queda grave. El puntaje se ajusta solo."
               >
                 <button
@@ -305,8 +305,8 @@ export function SongDetailPage() {
 
             <button
               onClick={() => toggleFav.mutate()}
-              className={`p-3 rounded-xl glass transition-all ${
-                song.is_favorite ? 'text-pink-400' : 'text-white/30 hover:text-pink-400'
+              className={`p-3 rounded-xl panel transition-all ${
+                song.is_favorite ? 'text-pink-400' : 'text-white/55 hover:text-pink-400'
               }`}
             >
               <Heart size={18} fill={song.is_favorite ? 'currentColor' : 'none'} />
@@ -315,7 +315,7 @@ export function SongDetailPage() {
             {song.status !== 'archived' && (
               <button
                 onClick={handleDelete}
-                className="p-3 rounded-xl glass text-white/20 hover:text-red-400 transition-colors ml-auto"
+                className="p-3 rounded-xl panel text-white/50 hover:text-red-400 transition-colors ml-auto"
               >
                 <Trash2 size={16} />
               </button>
@@ -355,29 +355,29 @@ export function SongDetailPage() {
             {scores.slice(0, 10).map((score, idx) => (
               <motion.div
                 key={score.id}
-                className="flex items-center gap-3 px-4 py-3 glass rounded-xl"
+                className="flex items-center gap-3 px-4 py-3 panel rounded-xl"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.04 }}
               >
-                <span className="font-display font-bold text-sm w-6 text-white/30">#{idx + 1}</span>
+                <span className="font-display font-bold text-sm w-6 text-white/55">#{idx + 1}</span>
 
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold text-xs text-white flex-shrink-0"
-                  style={{ background: score.profile_color || '#5050ff' }}
+                  style={{ background: score.profile_color || '#2f6bff' }}
                 >
                   {(score.profile_name || '?')[0].toUpperCase()}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="font-body text-sm text-white">{score.profile_name || 'Player'}</div>
-                  <div className="font-body text-xs text-white/30">{formatRelative(score.played_at)}</div>
+                  <div className="font-body text-xs text-white/55">{formatRelative(score.played_at)}</div>
                 </div>
 
                 {/* Accuracy bar */}
                 <div className="w-20 hidden sm:block">
                   <ProgressBar value={score.accuracy} height={3} color={gradeColor(score.grade)} animated={false} />
-                  <div className="text-xs text-white/30 font-mono mt-0.5 text-right">
+                  <div className="text-xs text-white/55 font-mono mt-0.5 text-right">
                     {Math.round(score.accuracy * 100)}%
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export function SongDetailPage() {
 
                 <div className="text-right">
                   <div className="font-display font-semibold text-white text-sm">{formatScore(score.total_score)}</div>
-                  <div className="text-xs text-white/30 font-mono">{score.max_combo}× combo</div>
+                  <div className="text-xs text-white/55 font-mono">{score.max_combo}× combo</div>
                 </div>
               </motion.div>
             ))}

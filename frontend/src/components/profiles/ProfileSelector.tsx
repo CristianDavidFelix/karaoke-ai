@@ -22,7 +22,7 @@ export function ProfileSelector() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 glass rounded-xl px-3 py-2 hover:bg-white/[0.08] transition-all"
+        className="flex items-center gap-2 panel rounded-xl px-3 py-2 hover:bg-white/[0.08] transition-all"
       >
         {active && (
           <>
@@ -35,13 +35,13 @@ export function ProfileSelector() {
             <span className="text-sm font-body text-white/80">{active.name}</span>
           </>
         )}
-        <ChevronDown size={14} className={`text-white/40 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={14} className={`text-white/60 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            className="absolute top-full mt-2 right-0 glass-strong rounded-xl overflow-hidden z-50 w-44 shadow-xl"
+            className="absolute top-full mt-2 right-0 panel-raised rounded-xl overflow-hidden z-50 w-44 shadow-xl"
             initial={{ opacity: 0, y: -8, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -61,7 +61,7 @@ export function ProfileSelector() {
                 <ProfileAvatar profile={p} size="sm" active={p.id === profileId} />
                 <div className="min-w-0">
                   <div className="text-sm font-body font-medium text-white truncate">{p.name}</div>
-                  <div className="text-xs text-white/30">Lv {p.level}</div>
+                  <div className="text-xs text-white/55">Lv {p.level}</div>
                 </div>
               </button>
             ))}

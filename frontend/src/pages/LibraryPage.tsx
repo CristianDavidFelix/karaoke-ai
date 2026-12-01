@@ -63,20 +63,20 @@ export function LibraryPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="font-display font-bold text-3xl text-white">Biblioteca</h1>
-            <p className="text-white/40 text-sm font-body mt-0.5">
+            <p className="text-white/60 text-sm font-body mt-0.5">
               {stats?.ready ?? 0} listas para cantar · {stats?.total ?? 0} en total
             </p>
           </div>
 
           {/* View toggle */}
           <div className="flex items-center gap-2">
-            <div className="glass rounded-lg p-1 flex gap-0.5">
+            <div className="panel rounded-lg p-1 flex gap-0.5">
               {(['grid', 'list'] as ViewMode[]).map((v) => (
                 <button
                   key={v}
                   onClick={() => setView(v)}
                   className={`p-1.5 rounded-md transition-all ${
-                    view === v ? 'bg-white/10 text-white' : 'text-white/30 hover:text-white/60'
+                    view === v ? 'bg-white/10 text-white' : 'text-white/55 hover:text-white/60'
                   }`}
                 >
                   {v === 'grid' ? <Grid3X3 size={15} /> : <List size={15} />}
@@ -105,7 +105,7 @@ export function LibraryPage() {
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-body font-medium whitespace-nowrap transition-all flex-shrink-0 ${
                   active
                     ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30'
-                    : 'glass text-white/40 hover:text-white/70'
+                    : 'panel text-white/60 hover:text-white/70'
                 }`}
               >
                 <Icon size={12} />

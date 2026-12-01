@@ -62,7 +62,7 @@ function Breakdown({ label, value, color, hint }: { label: string; value: number
           transition={{ delay: 0.5, duration: 0.9, ease: 'easeOut' }}
         />
       </div>
-      <div className="font-body text-xs text-white/25 mt-1">{hint}</div>
+      <div className="font-body text-xs text-white/50 mt-1">{hint}</div>
     </div>
   );
 }
@@ -123,7 +123,7 @@ export function PostSongModal({ song, score, profileId, next, onClose, onPlayAga
           ? ['#ffcc00', '#ffffff', '#ffaa00']
           : score.grade === 'A'
             ? ['#00ff88', '#00d4ff', '#ffffff']
-            : ['#5050ff', '#b845ff', '#ffffff'];
+            : ['#ffd23f', '#2f6bff', '#ffffff'];
 
       confetti({
         particleCount: score.grade === 'S' ? 200 : 120,
@@ -155,7 +155,7 @@ export function PostSongModal({ song, score, profileId, next, onClose, onPlayAga
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="glass-strong rounded-3xl p-8 max-w-md w-full text-center"
+        className="panel-raised rounded-3xl p-8 max-w-md w-full text-center"
         initial={{ scale: 0.82, y: 40 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.82, y: 40 }}
@@ -186,7 +186,7 @@ export function PostSongModal({ song, score, profileId, next, onClose, onPlayAga
           {GRADE_MESSAGES[score.grade] ?? '¡Canción terminada!'}
         </motion.div>
 
-        <div className="text-white/40 font-body text-sm mb-3">
+        <div className="text-white/60 font-body text-sm mb-3">
           {song.title} · {song.artist}
         </div>
 
@@ -242,7 +242,7 @@ export function PostSongModal({ song, score, profileId, next, onClose, onPlayAga
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
         >
-          <StatCard label="Puntos" value={formatScore(score.totalScore)} icon={<Trophy size={16} />} color="#5050ff" />
+          <StatCard label="Puntos" value={formatScore(score.totalScore)} icon={<Trophy size={16} />} color="#ffd23f" />
           <StatCard label="Resultado" value={`${score.accuracy}%`} icon={<Star size={16} />} color="#00ff88" />
           <StatCard label="Combo máximo" value={`${score.maxCombo}×`} icon={<Zap size={16} />} color="#ffcc00" />
         </motion.div>
@@ -324,7 +324,7 @@ export function PostSongModal({ song, score, profileId, next, onClose, onPlayAga
             {autoNext > 0 && (
               <button
                 onClick={() => setAutoNext(0)}
-                className="mt-2 text-xs font-body text-white/40 hover:text-white/70"
+                className="mt-2 text-xs font-body text-white/60 hover:text-white/70"
               >
                 Quedarme aquí
               </button>
@@ -368,7 +368,7 @@ function StatCard({
         {icon}
       </div>
       <div className="font-display font-bold text-lg text-white leading-tight">{value}</div>
-      <div className="text-white/40 text-xs font-body">{label}</div>
+      <div className="text-white/60 text-xs font-body">{label}</div>
     </div>
   );
 }

@@ -41,14 +41,14 @@ export function MainLayout({ children }: MainLayoutProps) {
     <div className="h-full flex overflow-hidden">
       {/* Sidebar */}
       <motion.nav
-        className="flex flex-col h-full glass border-r border-white/5 z-10 flex-shrink-0"
+        className="flex flex-col h-full panel border-r border-white/5 z-10 flex-shrink-0"
         animate={{ width: collapsed ? 72 : 220 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* Logo */}
         <div className="p-4 pb-2 flex items-center gap-3 overflow-hidden">
-          <div className="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center flex-shrink-0 neon-glow-purple">
-            <Mic2 size={20} className="text-white" />
+          <div className="w-10 h-10 rounded-xl badge-sing flex items-center justify-center flex-shrink-0">
+            <Mic2 size={20} className="text-ink" />
           </div>
           {!collapsed && (
             <motion.div
@@ -58,7 +58,7 @@ export function MainLayout({ children }: MainLayoutProps) {
               transition={{ delay: 0.1 }}
             >
               <div className="font-display font-bold text-white text-lg leading-none">Karaoke</div>
-              <div className="text-xs gradient-text font-display font-semibold">con IA</div>
+              <div className="text-xs text-sing font-display font-semibold">con IA</div>
             </motion.div>
           )}
         </div>
@@ -81,20 +81,20 @@ export function MainLayout({ children }: MainLayoutProps) {
                 to={item.to}
                 className={clsx(
                   'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group overflow-hidden',
-                  active ? 'text-white' : 'text-white/40 hover:text-white/80 hover:bg-white/5',
+                  active ? 'text-white' : 'text-white/60 hover:text-white/80 hover:bg-white/5',
                 )}
                 style={
                   active
                     ? {
-                        background: 'rgba(80, 80, 255, 0.15)',
-                        border: '1px solid rgba(80, 80, 255, 0.3)',
+                        background: 'rgba(255, 210, 63, 0.12)',
+                        border: '1px solid rgba(255, 210, 63, 0.45)',
                       }
                     : {}
                 }
               >
                 <Icon
                   size={18}
-                  className={clsx('flex-shrink-0 transition-colors', active ? 'text-brand-400' : 'text-current')}
+                  className={clsx('flex-shrink-0 transition-colors', active ? 'text-sing' : 'text-current')}
                 />
                 {!collapsed && <span className="font-body text-sm font-medium whitespace-nowrap">{item.label}</span>}
                 {active && !collapsed && (
@@ -108,7 +108,7 @@ export function MainLayout({ children }: MainLayoutProps) {
         {/* Collapse toggle */}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="m-3 p-2 rounded-xl text-white/30 hover:text-white/60 hover:bg-white/5 transition-all flex items-center justify-center"
+          className="m-3 p-2 rounded-xl text-white/55 hover:text-white/60 hover:bg-white/5 transition-all flex items-center justify-center"
         >
           <motion.div animate={{ rotate: collapsed ? 0 : 180 }}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">

@@ -41,12 +41,12 @@ export function formatScore(score: number): string {
 
 export function gradeColor(grade: string): string {
   const map: Record<string, string> = {
-    S: '#ffcc00',
-    A: '#00ff88',
-    B: '#00d4ff',
-    C: '#b845ff',
-    D: '#ff8800',
-    F: '#ff3d3d',
+    S: '#ffd23f',
+    A: '#4be38a',
+    B: '#5ec8ff',
+    C: '#c58bff',
+    D: '#ff9a3d',
+    F: '#ff4d4d',
   };
   return map[grade] || '#ffffff';
 }

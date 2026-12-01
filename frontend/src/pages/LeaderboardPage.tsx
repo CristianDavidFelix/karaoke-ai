@@ -23,7 +23,7 @@ export function LeaderboardPage() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <h1 className="font-display font-bold text-3xl text-white">Ranking</h1>
-          <p className="text-white/40 text-sm font-body mt-0.5">
+          <p className="text-white/60 text-sm font-body mt-0.5">
             Promedio de tu mejor intento en cada canción. Para entrar, canta al menos {minSongs} canciones distintas.
           </p>
         </div>
@@ -78,7 +78,7 @@ function Row({ leader, idx, pending = false }: { leader: LeaderboardEntry; idx: 
   const missing = leader.min_songs - leader.distinct_songs;
   return (
     <motion.div
-      className={`flex items-center gap-4 glass rounded-xl px-4 py-3 ${pending ? 'opacity-60' : ''}`}
+      className={`flex items-center gap-4 panel rounded-xl px-4 py-3 ${pending ? 'opacity-60' : ''}`}
       initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: pending ? 0.6 : 1, x: 0 }}
       transition={{ delay: idx * 0.04 }}
@@ -87,7 +87,7 @@ function Row({ leader, idx, pending = false }: { leader: LeaderboardEntry; idx: 
         {!pending && idx < 3 ? (
           <Crown size={18} style={{ color: MEDALS[idx] }} />
         ) : (
-          <span className="font-display font-bold text-sm text-white/30">{pending ? '–' : `#${idx + 1}`}</span>
+          <span className="font-display font-bold text-sm text-white/55">{pending ? '–' : `#${idx + 1}`}</span>
         )}
       </div>
 
@@ -100,7 +100,7 @@ function Row({ leader, idx, pending = false }: { leader: LeaderboardEntry; idx: 
 
       <div className="flex-1 min-w-0">
         <div className="font-display font-semibold text-white text-sm truncate">{leader.name}</div>
-        <div className="text-xs text-white/35 font-body flex items-center gap-1 mt-0.5">
+        <div className="text-xs text-white/55 font-body flex items-center gap-1 mt-0.5">
           <Music2 size={10} />
           {leader.distinct_songs} {leader.distinct_songs === 1 ? 'canción' : 'canciones'}
           {pending && <span> · le {missing === 1 ? 'falta 1' : `faltan ${missing}`} para entrar</span>}
@@ -110,7 +110,7 @@ function Row({ leader, idx, pending = false }: { leader: LeaderboardEntry; idx: 
       <div className="flex items-center gap-5 text-right">
         {leader.best_grade && (
           <div className="hidden sm:block">
-            <div className="text-xs text-white/30 font-body">Mejor nota</div>
+            <div className="text-xs text-white/55 font-body">Mejor nota</div>
             <div
               className="font-display font-black text-lg leading-tight"
               style={{ color: gradeColor(leader.best_grade) }}
@@ -120,14 +120,14 @@ function Row({ leader, idx, pending = false }: { leader: LeaderboardEntry; idx: 
           </div>
         )}
         <div className="hidden md:block">
-          <div className="text-xs text-white/30 font-body">Mejor combo</div>
+          <div className="text-xs text-white/55 font-body">Mejor combo</div>
           <div className="font-mono text-sm text-white flex items-center gap-1 justify-end">
             <Zap size={11} className="text-amber-400" />
             {leader.best_combo}×
           </div>
         </div>
         <div className="w-20">
-          <div className="text-xs text-white/30 font-body">Promedio</div>
+          <div className="text-xs text-white/55 font-body">Promedio</div>
           <div
             className="font-display font-bold text-lg"
             style={{ color: !pending && idx < 3 ? MEDALS[idx] : 'white' }}

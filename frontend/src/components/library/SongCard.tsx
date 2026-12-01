@@ -11,18 +11,13 @@ interface SongCardProps {
   onClick?: () => void;
 }
 
-const THUMBNAIL_COLORS = [
-  'from-purple-600 to-blue-600',
-  'from-pink-600 to-rose-600',
-  'from-cyan-600 to-blue-600',
-  'from-green-600 to-teal-600',
-  'from-amber-600 to-orange-600',
-  'from-violet-600 to-purple-600',
-];
+/** Solid "title card" colours for songs without artwork, like a karaoke disc label. */
+const COVER_COLORS = ['#2f6bff', '#ff4d4d', '#1f3280', '#e6a800', '#1843b4', '#d63a3a'];
 
-function getGradient(id: string): string {
-  const idx = id.charCodeAt(0) % THUMBNAIL_COLORS.length;
-  return THUMBNAIL_COLORS[idx];
+function coverColor(id: string): string {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return COVER_COLORS[h % COVER_COLORS.length];
 }
 
 export function SongCard({ song, onClick }: SongCardProps) {
@@ -30,7 +25,7 @@ export function SongCard({ song, onClick }: SongCardProps) {
   const queryClient = useQueryClient();
   const [isHovered, setIsHovered] = useState(false);
   const [imgError, setImgError] = useState(false);
-  const gradient = getGradient(song.id);
+  const cover = coverColor(song.id);
 
   async function toggleFavorite(e: React.MouseEvent) {
     e.stopPropagation();
@@ -59,8 +54,12 @@ export function SongCard({ song, onClick }: SongCardProps) {
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className={`w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center`}>
-            <Music2 size={32} className="text-white/50" />
+          <div
+            className="w-full h-full flex items-center justify-center font-display font-extrabold karaoke-text text-white text-7xl"
+            style={{ background: cover }}
+            aria-hidden
+          >
+            {song.title.trim().charAt(0).toUpperCase() || <Music2 size={32} />}
           </div>
         )}
 
@@ -72,12 +71,12 @@ export function SongCard({ song, onClick }: SongCardProps) {
           transition={{ duration: 0.2 }}
         >
           <motion.div
-            className="w-12 h-12 rounded-full gradient-brand flex items-center justify-center neon-glow-purple"
+            className="w-12 h-12 rounded-full badge-sing flex items-center justify-center"
             initial={{ scale: 0.8 }}
             animate={{ scale: isHovered ? 1 : 0.8 }}
             transition={{ duration: 0.2 }}
           >
-            <Play size={20} className="text-white ml-0.5" />
+            <Play size={20} className="text-ink ml-0.5" />
           </motion.div>
         </motion.div>
 
@@ -97,12 +96,12 @@ export function SongCard({ song, onClick }: SongCardProps) {
       {/* Info */}
       <div className="p-3">
         <h3 className="font-body font-semibold text-sm text-white truncate leading-tight">{song.title}</h3>
-        <p className="font-body text-xs text-white/40 truncate mt-0.5">{song.artist || 'Artista desconocido'}</p>
+        <p className="font-body text-xs text-white/60 truncate mt-0.5">{song.artist || 'Artista desconocido'}</p>
 
         {song.play_count > 0 && (
           <div className="flex items-center gap-1 mt-1.5">
             <Star size={10} className="text-amber-400" />
-            <span className="text-xs text-white/30">{song.play_count}x played</span>
+            <span className="text-xs text-white/55">{song.play_count}x played</span>
           </div>
         )}
       </div>

@@ -200,7 +200,7 @@ export function DuetSetup({
         ))}
       </div>
 
-      <p className="text-xs font-body text-white/40 mb-4">
+      <p className="text-xs font-body text-white/60 mb-4">
         Consejo: canten con el micrófono cerca de la boca. Si los micrófonos están muy separados en volumen, el más bajo
         puede no detectarse cuando el otro canta fuerte.
       </p>

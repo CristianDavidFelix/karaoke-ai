@@ -39,7 +39,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-md' }:
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className={`glass-strong rounded-2xl w-full ${maxWidth} shadow-2xl max-h-[90vh] flex flex-col`}
+              className={`panel-raised rounded-2xl w-full ${maxWidth} shadow-2xl max-h-[90vh] flex flex-col`}
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
@@ -48,7 +48,7 @@ export function Modal({ open, onClose, title, children, maxWidth = 'max-w-md' }:
               {title && (
                 <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/5">
                   <h2 className="font-display font-semibold text-white">{title}</h2>
-                  <button onClick={onClose} className="text-white/30 hover:text-white/70 transition-colors p-1">
+                  <button onClick={onClose} className="text-white/55 hover:text-white/70 transition-colors p-1">
                     <X size={16} />
                   </button>
                 </div>

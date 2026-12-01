@@ -140,7 +140,7 @@ export function SoundCheck({ open, onClose }: { open: boolean; onClose: () => vo
             Pon el parlante al volumen de la fiesta y acerca el micrófono al parlante. Al pulsar Medir sonarán 6
             pitidos: la app mide cuánto tardan en volver al micrófono, sobre todo si el parlante es Bluetooth.
           </p>
-          <div className="glass rounded-xl px-4 py-3 text-sm font-body" role="status">
+          <div className="panel rounded-xl px-4 py-3 text-sm font-body" role="status">
             {busy && 'Midiendo… no hables durante los pitidos.'}
             {!busy && result === null && `Retraso guardado ahora: ${settings.mic_latency_ms} ms`}
             {!busy && result === 'error' && <span className="text-red-300">No se pudo usar el micrófono.</span>}

@@ -52,19 +52,6 @@ export default function App() {
 
   return (
     <div className="h-full w-full overflow-hidden bg-surface-950">
-      {/* Ambient background */}
-      <div className="fixed inset-0 pointer-events-none z-0" aria-hidden>
-        <div className="absolute inset-0 bg-mesh-purple opacity-50" />
-        <div
-          className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-[128px] opacity-[0.08]"
-          style={{ background: 'radial-gradient(circle, #5050ff, transparent)' }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full blur-[120px] opacity-[0.06]"
-          style={{ background: 'radial-gradient(circle, #ff3d9a, transparent)' }}
-        />
-      </div>
-
       {isPlayer ? (
         <Routes location={location}>
           {/* keyed so "next in queue" mounts a fresh player instead of reusing this one's state */}

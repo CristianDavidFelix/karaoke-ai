@@ -26,7 +26,7 @@ export function GenreChips({ genres, selected, onSelect }: GenreChipsProps) {
     <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
       {genres.map((genre) => {
         const active = selected === genre;
-        const color = GENRE_COLORS[genre] || '#5050ff';
+        const color = GENRE_COLORS[genre] || '#5f8bff';
         return (
           <motion.button
             key={genre}

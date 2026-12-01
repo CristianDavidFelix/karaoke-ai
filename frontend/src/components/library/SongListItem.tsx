@@ -43,7 +43,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
 
   return (
     <motion.div
-      className="flex items-center gap-3 px-3 py-2.5 rounded-xl glass group cursor-pointer transition-all hover:bg-white/[0.06] hover:border-brand-500/20"
+      className="flex items-center gap-3 px-3 py-2.5 rounded-xl panel group cursor-pointer transition-all hover:bg-white/[0.06] hover:border-brand-500/20"
       onClick={onClick || (() => navigate(`/song/${song.id}`))}
       whileTap={{ scale: 0.99 }}
     >
@@ -53,7 +53,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
           <img src={thumbnailSrc} alt={song.title} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full bg-white/10 flex items-center justify-center">
-            <Music2 size={16} className="text-white/30" />
+            <Music2 size={16} className="text-white/55" />
           </div>
         )}
         <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -64,7 +64,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
       {/* Title / Artist */}
       <div className="flex-1 min-w-0">
         <div className="font-body font-medium text-sm text-white truncate">{song.title}</div>
-        <div className="font-body text-xs text-white/40 truncate">{song.artist || 'Artista desconocido'}</div>
+        <div className="font-body text-xs text-white/60 truncate">{song.artist || 'Artista desconocido'}</div>
         {song.status === 'error' && song.processing_error && (
           <div className="mt-1 font-body text-[11px] text-red-400/70 truncate">
             {song.processing_error} — click to retry
@@ -73,7 +73,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
         {song.status === 'processing' && (
           <div className="mt-1.5 flex items-center gap-2">
             <ProgressBar value={live?.progress ?? 0} height={3} className="flex-1 max-w-[220px]" />
-            <span className="font-body text-[10px] text-white/35 truncate">
+            <span className="font-body text-[10px] text-white/55 truncate">
               {live?.message ?? song.processing_error ?? 'Empezando…'}
             </span>
           </div>
@@ -82,7 +82,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
 
       {/* Status */}
       {showStatus && song.status !== 'ready' && (
-        <div className={`flex items-center gap-1.5 text-xs font-body ${STATUS_COLORS[song.status] || 'text-white/40'}`}>
+        <div className={`flex items-center gap-1.5 text-xs font-body ${STATUS_COLORS[song.status] || 'text-white/60'}`}>
           {song.status === 'processing' && <Loader2 size={11} className="animate-spin" />}
           {song.status === 'processing' && live
             ? `${Math.round(live.progress * 100)}%`
@@ -92,7 +92,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
 
       {/* Duration */}
       {song.duration > 0 && (
-        <div className="flex items-center gap-1 text-xs text-white/30 font-mono">
+        <div className="flex items-center gap-1 text-xs text-white/55 font-mono">
           <Clock size={10} />
           {formatDuration(song.duration)}
         </div>
@@ -102,7 +102,7 @@ export function SongListItem({ song, onClick, showStatus }: SongListItemProps) {
       <button
         onClick={toggleFavorite}
         className={`p-1.5 rounded-lg transition-all ${
-          song.is_favorite ? 'text-pink-400' : 'text-white/0 group-hover:text-white/30 hover:!text-pink-400'
+          song.is_favorite ? 'text-pink-400' : 'text-white/0 group-hover:text-white/55 hover:!text-pink-400'
         }`}
       >
         <Heart size={13} fill={song.is_favorite ? 'currentColor' : 'none'} />

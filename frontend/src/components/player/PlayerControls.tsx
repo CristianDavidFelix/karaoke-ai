@@ -37,7 +37,7 @@ export function PlayerControls({
   onBack,
 }: PlayerControlsProps) {
   return (
-    <div className="glass-strong rounded-2xl px-5 py-4 space-y-3">
+    <div className="panel-raised rounded-2xl px-5 py-4 space-y-3">
       {/* Progress */}
       <div className="space-y-1">
         <ProgressBar
@@ -46,7 +46,7 @@ export function PlayerControls({
           onClick={(ratio) => onSeek(ratio * duration)}
           animated
         />
-        <div className="flex justify-between text-xs font-mono text-white/30">
+        <div className="flex justify-between text-xs font-mono text-white/55">
           <span>{formatDuration(position)}</span>
           <span>{formatDuration(duration)}</span>
         </div>
@@ -57,7 +57,7 @@ export function PlayerControls({
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         {/* Back */}
         <div>
-          <button onClick={onBack} className="text-white/40 hover:text-white transition-colors p-1">
+          <button onClick={onBack} className="text-white/60 hover:text-white transition-colors p-1">
             <ArrowLeft size={18} />
           </button>
         </div>
@@ -66,10 +66,10 @@ export function PlayerControls({
         <div className="flex justify-center">
           <motion.button
             onClick={onPlayPause}
-            className="w-14 h-14 rounded-full gradient-brand flex items-center justify-center neon-glow-purple"
+            className="w-14 h-14 rounded-full badge-sing flex items-center justify-center"
             whileTap={{ scale: 0.9 }}
           >
-            {playing ? <Pause size={22} className="text-white" /> : <Play size={22} className="text-white ml-1" />}
+            {playing ? <Pause size={22} className="text-ink" /> : <Play size={22} className="text-ink ml-1" />}
           </motion.button>
         </div>
 
@@ -81,7 +81,7 @@ export function PlayerControls({
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-body transition-all ${
               micEnabled
                 ? 'bg-brand-500/25 text-brand-300 border border-brand-500/40'
-                : 'glass text-white/40 hover:text-white/70'
+                : 'panel text-white/60 hover:text-white/70'
             }`}
           >
             {micEnabled ? <Mic2 size={13} /> : <MicOff size={13} />}
@@ -91,15 +91,15 @@ export function PlayerControls({
           {/* Guide vocals */}
           <button
             onClick={onToggleVocals}
-            className={`px-3 py-1.5 rounded-xl text-xs font-body transition-all glass ${
-              vocalsMuted ? 'text-white/25' : 'text-green-400 border-green-500/30'
+            className={`px-3 py-1.5 rounded-xl text-xs font-body transition-all panel ${
+              vocalsMuted ? 'text-white/50' : 'text-green-400 border-green-500/30'
             }`}
           >
             Voz guía
           </button>
 
           {/* Volume */}
-          <button onClick={onToggleMute} className="text-white/40 hover:text-white transition-colors">
+          <button onClick={onToggleMute} className="text-white/60 hover:text-white transition-colors">
             {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
           <input

@@ -42,7 +42,7 @@ export function TurnIntro({
       role="status"
       aria-live="polite"
     >
-      <Mic2 size={42} style={{ color: color || '#8b5cf6' }} className="mb-4" />
+      <Mic2 size={42} style={{ color: color || '#ffd23f' }} className="mb-4" />
       <div className="font-body text-white/50 text-lg">Le toca a</div>
       <motion.div
         className="font-display font-black text-6xl md:text-7xl mt-1 mb-6"

@@ -80,7 +80,7 @@ export function NoteHighway({ frames, getTime, traces, barColor }: Props) {
         const b = bars[i];
         const active = b.start <= now && now <= b.end;
         if (active) current = b;
-        const base = barColorRef.current?.((b.start + b.end) / 2) ?? '#8b5cf6';
+        const base = barColorRef.current?.((b.start + b.end) / 2) ?? '#5f8bff';
         ctx.fillStyle = base;
         ctx.globalAlpha = b.end < now ? 0.3 : active ? 1 : 0.65;
         const h = rowH * 0.7;

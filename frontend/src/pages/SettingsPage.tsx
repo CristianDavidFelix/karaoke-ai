@@ -159,7 +159,7 @@ export function SettingsPage() {
                         });
                       }}
                       className={`px-3 py-1 rounded-lg text-xs font-body transition-all ${
-                        active ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30' : 'glass text-white/30'
+                        active ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30' : 'panel text-white/55'
                       }`}
                     >
                       {src}
@@ -172,10 +172,10 @@ export function SettingsPage() {
 
           {/* ── About ──────────────────────────────────────────────────── */}
           <SettingsSection title="Acerca de" icon={<Info size={15} />}>
-            <div className="space-y-1 text-sm font-body text-white/30">
+            <div className="space-y-1 text-sm font-body text-white/55">
               <div className="flex items-center gap-2">
                 <span>KaraokeAI</span>
-                <Badge color="#5050ff">v1.0.0</Badge>
+                <Badge color="#2f6bff">v1.0.0</Badge>
               </div>
               <div>Hecho con Demucs · Whisper · torchcrepe · librosa</div>
               <div>Todo se procesa en tu PC: sin nube ni suscripciones.</div>
@@ -200,7 +200,7 @@ function SettingsSection({
 }) {
   return (
     <motion.div
-      className="glass rounded-2xl overflow-hidden break-inside-avoid mb-5"
+      className="panel rounded-2xl overflow-hidden break-inside-avoid mb-5"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
@@ -219,7 +219,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
     <div className="flex items-center justify-between gap-6">
       <div className="flex-1">
         <div className="font-body text-sm text-white/80">{label}</div>
-        {hint && <div className="font-body text-xs text-white/30 mt-0.5">{hint}</div>}
+        {hint && <div className="font-body text-xs text-white/55 mt-0.5">{hint}</div>}
       </div>
       <div className="flex-shrink-0">{children}</div>
     </div>
@@ -247,7 +247,7 @@ function Select({ value, options, onChange }: { value: string; options: string[]
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="glass rounded-lg px-3 py-1.5 text-sm text-white font-body outline-none cursor-pointer"
+      className="panel rounded-lg px-3 py-1.5 text-sm text-white font-body outline-none cursor-pointer"
       style={{ background: 'rgba(255,255,255,0.06)' }}
     >
       {options.map((o) => (

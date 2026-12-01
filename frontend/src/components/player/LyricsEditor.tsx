@@ -137,7 +137,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
 
   return (
     <Modal open={open} onClose={busy ? () => {} : onClose} title="Letra" maxWidth="max-w-2xl">
-      <div className="text-xs font-body text-white/40 mb-4">
+      <div className="text-xs font-body text-white/60 mb-4">
         Ahora:{' '}
         <span className="text-white/70">
           {SOURCE_LABEL[current?.source ?? ''] ?? (current ? current.source : 'sin letra todavía')}
@@ -161,7 +161,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-body transition-all ${
               tab === id
                 ? 'bg-brand-500/20 text-brand-300 border border-brand-500/30'
-                : 'glass text-white/50 hover:text-white/80'
+                : 'panel text-white/50 hover:text-white/80'
             }`}
           >
             {icon}
@@ -193,7 +193,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
 
           <div className="max-h-[50vh] overflow-y-auto no-scrollbar space-y-2">
             {search.isFetching && (
-              <div className="text-sm text-white/40 font-body py-6 text-center">Buscando en LrcLib…</div>
+              <div className="text-sm text-white/60 font-body py-6 text-center">Buscando en LrcLib…</div>
             )}
             {search.isError && (
               <div className="text-sm text-red-300 font-body py-6 text-center">
@@ -201,7 +201,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
               </div>
             )}
             {!search.isFetching && search.data?.results.length === 0 && (
-              <div className="text-sm text-white/40 font-body py-6 text-center">
+              <div className="text-sm text-white/60 font-body py-6 text-center">
                 No hay resultados. Prueba otro título, o pega la letra en la pestaña de al lado.
               </div>
             )}
@@ -209,13 +209,13 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
               search.data?.results.map((c) => {
                 const diff = song.duration && c.duration ? Math.round(c.duration - song.duration) : null;
                 return (
-                  <div key={c.id} className="glass rounded-xl px-3 py-2.5">
+                  <div key={c.id} className="panel rounded-xl px-3 py-2.5">
                     <div className="flex items-start gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="font-body text-sm text-white truncate">
                           {c.track} · <span className="text-white/50">{c.artist}</span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs font-body text-white/35">
+                        <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs font-body text-white/55">
                           {c.duration > 0 && (
                             <span>
                               {formatDuration(c.duration)}
@@ -226,7 +226,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
                             {c.synced ? 'con tiempos' : 'sin tiempos: la IA la sincroniza'}
                           </span>
                         </div>
-                        <div className="mt-1.5 text-xs font-body text-white/45 leading-relaxed">
+                        <div className="mt-1.5 text-xs font-body text-white/60 leading-relaxed">
                           {c.preview.map((l, i) => (
                             <div key={i} className="truncate">
                               {l}
@@ -253,7 +253,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
 
       {tab === 'paste' && (
         <div>
-          <p className="text-xs font-body text-white/45 mb-2 leading-relaxed">
+          <p className="text-xs font-body text-white/60 mb-2 leading-relaxed">
             Pega la letra tal cual (de Google, Musixmatch, Genius…), una línea por cada frase cantada. Si trae tiempos
             como <span className="font-mono">[01:23.45]</span> se usan directo; si no, la IA escucha la canción y pone
             cada palabra en su momento. Las notas como [Coro] se ignoran.
@@ -285,7 +285,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
             <p className="text-sm font-body text-white/50">Primero la canción necesita letra.</p>
           ) : (
             <>
-              <p className="text-xs font-body text-white/45 mb-3 leading-relaxed">
+              <p className="text-xs font-body text-white/60 mb-3 leading-relaxed">
                 Marca quién canta cada línea: en el modo cooperativo cada uno solo suma puntos en sus líneas. Truco: si
                 pegas la letra con encabezados como{' '}
                 <span className="font-mono">[Coro: Don Omar &amp; Romeo Santos]</span>, las partes se asignan solas.
@@ -382,7 +382,7 @@ export function LyricsEditor({ song, open, onClose }: { song: Song; open: boolea
           Guardando… si la letra no trae tiempos, la IA está escuchando la canción (1-3 minutos).
         </div>
       )}
-      <div className="mt-4 text-[11px] font-body text-white/25">
+      <div className="mt-4 text-[11px] font-body text-white/50">
         La letra anterior no se borra: queda guardada en la carpeta de la canción.
       </div>
     </Modal>

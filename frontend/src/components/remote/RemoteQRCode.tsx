@@ -23,7 +23,7 @@ export function RemoteQRCode() {
     <>
       <button
         onClick={() => setShow(true)}
-        className="flex items-center gap-2 glass rounded-xl px-3 py-2 text-white/50 hover:text-white/80 transition-all text-sm font-body"
+        className="flex items-center gap-2 panel rounded-xl px-3 py-2 text-white/50 hover:text-white/80 transition-all text-sm font-body"
       >
         <Smartphone size={15} />
         Control desde el celular
@@ -39,13 +39,13 @@ export function RemoteQRCode() {
                 <img src={data.qr} alt="Código QR del control remoto" className="w-48 h-48" />
               </div>
               <p className="text-white/60 text-sm font-body mb-1">Escanéalo con el celular</p>
-              <p className="text-white/35 text-xs font-body mb-3">Tiene que estar en el mismo Wi-Fi</p>
-              <div className="glass rounded-lg px-3 py-2">
+              <p className="text-white/55 text-xs font-body mb-3">Tiene que estar en el mismo Wi-Fi</p>
+              <div className="panel rounded-lg px-3 py-2">
                 <span className="text-brand-300 text-xs font-mono break-all">{data.url}</span>
               </div>
             </>
           ) : (
-            <p className="text-white/40 text-sm">No se pudo generar el código QR</p>
+            <p className="text-white/60 text-sm">No se pudo generar el código QR</p>
           )}
         </div>
       </Modal>

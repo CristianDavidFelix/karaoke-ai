@@ -52,7 +52,7 @@ export function YouTubeSearch() {
         }}
       >
         <div className="relative flex-1">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/55" />
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -68,7 +68,7 @@ export function YouTubeSearch() {
 
       <div className="mt-3 space-y-2">
         {search.isFetching && (
-          <div className="flex items-center gap-2 text-sm text-white/40 font-body py-4 justify-center">
+          <div className="flex items-center gap-2 text-sm text-white/60 font-body py-4 justify-center">
             <Loader2 size={15} className="animate-spin" /> Buscando en YouTube…
           </div>
         )}
@@ -81,13 +81,13 @@ export function YouTubeSearch() {
           search.data?.results.map((r) => {
             const done = added[r.id] || !!r.inLibrary;
             return (
-              <div key={r.id} className="flex items-center gap-3 glass rounded-xl p-2">
+              <div key={r.id} className="flex items-center gap-3 panel rounded-xl p-2">
                 <img src={r.thumbnail} alt="" className="w-24 h-14 rounded-lg object-cover flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="font-body text-sm text-white truncate" title={r.rawTitle}>
                     {r.title}
                   </div>
-                  <div className="font-body text-xs text-white/40 truncate">
+                  <div className="font-body text-xs text-white/60 truncate">
                     {r.artist || r.channel}
                     {r.duration ? ` · ${formatDuration(r.duration)}` : ''}
                   </div>

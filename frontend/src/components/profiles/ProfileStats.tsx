@@ -40,14 +40,14 @@ export function ProfileStats({ profileId, onClose }: { profileId: string | null;
               ['Mejor nota', data.profile.best_grade || '–'],
               ['Versus ganados', String(data.versusWins)],
             ].map(([k, v]) => (
-              <div key={k} className="glass rounded-xl p-3 text-center">
+              <div key={k} className="panel rounded-xl p-3 text-center">
                 <div
                   className="font-display font-bold text-xl text-white"
                   style={k === 'Mejor nota' ? { color: gradeColor(v) } : undefined}
                 >
                   {v}
                 </div>
-                <div className="text-xs font-body text-white/40">{k}</div>
+                <div className="text-xs font-body text-white/60">{k}</div>
               </div>
             ))}
           </div>
@@ -72,7 +72,7 @@ export function ProfileStats({ profileId, onClose }: { profileId: string | null;
                   </span>
                   <div className="min-w-0">
                     <div className="font-body text-xs font-semibold text-white truncate">{a.name}</div>
-                    <div className="font-body text-[10px] text-white/45 leading-tight">{a.desc}</div>
+                    <div className="font-body text-[10px] text-white/60 leading-tight">{a.desc}</div>
                   </div>
                 </div>
               ))}
@@ -86,10 +86,10 @@ export function ProfileStats({ profileId, onClose }: { profileId: string | null;
                 {data.topSongs.map((s) => (
                   <div
                     key={s.title}
-                    className="flex items-center justify-between text-sm font-body glass rounded-lg px-3 py-1.5"
+                    className="flex items-center justify-between text-sm font-body panel rounded-lg px-3 py-1.5"
                   >
                     <span className="truncate text-white/80">
-                      {s.title} <span className="text-white/35">· {s.artist}</span>
+                      {s.title} <span className="text-white/55">· {s.artist}</span>
                     </span>
                     <span className="font-mono text-white">{Math.round(s.accuracy * 100)}%</span>
                   </div>
@@ -113,7 +113,7 @@ export function ProfileStats({ profileId, onClose }: { profileId: string | null;
                       {r.mode === 'versus' && r.won ? ' 🏆' : ''}
                     </span>
                     <span className="font-mono text-white/60">{Math.round(r.accuracy * 100)}%</span>
-                    <span className="text-white/30 w-20 text-right">{formatRelative(r.played_at)}</span>
+                    <span className="text-white/55 w-20 text-right">{formatRelative(r.played_at)}</span>
                   </div>
                 ))}
               </div>

@@ -15,9 +15,9 @@ function getMilestone(combo: number): number | null {
 function getComboTier(combo: number): { label: string; color: string; icon: typeof Zap } {
   if (combo >= 100) return { label: '¡LEGENDARIO!', color: '#ffcc00', icon: Star };
   if (combo >= 50) return { label: '¡EN LLAMAS!', color: '#ff6b35', icon: Flame };
-  if (combo >= 25) return { label: '¡INCREÍBLE!', color: '#b845ff', icon: Zap };
+  if (combo >= 25) return { label: '¡INCREÍBLE!', color: '#ff4d4d', icon: Zap };
   if (combo >= 10) return { label: '¡BIEN!', color: '#00ff88', icon: Zap };
-  return { label: 'COMBO', color: '#5050ff', icon: Zap };
+  return { label: 'COMBO', color: '#5f8bff', icon: Zap };
 }
 
 export function ComboAnimation({ combo }: ComboAnimationProps) {

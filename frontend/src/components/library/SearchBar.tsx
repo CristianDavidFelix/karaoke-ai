@@ -21,7 +21,7 @@ export function SearchBar({
 
   return (
     <div className={`relative ${className}`}>
-      <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/30 pointer-events-none" />
+      <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55 pointer-events-none" />
       <input
         ref={inputRef}
         type="text"
@@ -29,7 +29,7 @@ export function SearchBar({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoFocus={autoFocus}
-        className="w-full pl-10 pr-9 py-2.5 glass rounded-xl text-sm font-body text-white placeholder-white/25 outline-none focus:border-brand-500/40 transition-colors"
+        className="w-full pl-10 pr-9 py-2.5 panel rounded-xl text-sm font-body text-white placeholder-white/25 outline-none focus:border-brand-500/40 transition-colors"
       />
       <AnimatePresence>
         {value && (
@@ -38,7 +38,7 @@ export function SearchBar({
               onChange('');
               inputRef.current?.focus();
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/70 transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/55 hover:text-white/70 transition-colors"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}

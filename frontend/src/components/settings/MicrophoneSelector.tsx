@@ -106,7 +106,7 @@ export function MicrophoneSelector() {
       <select
         value={settings.microphone_device}
         onChange={(e) => update({ microphone_device: e.target.value })}
-        className="w-full glass rounded-lg px-3 py-2 text-sm text-white font-body outline-none cursor-pointer"
+        className="w-full panel rounded-lg px-3 py-2 text-sm text-white font-body outline-none cursor-pointer"
         style={{ background: 'rgba(255,255,255,0.06)' }}
       >
         <option value="default" style={{ background: '#0f0f1a' }}>
@@ -126,7 +126,7 @@ export function MicrophoneSelector() {
         {loud ? (
           <Mic2 size={14} className="text-green-400 flex-shrink-0" />
         ) : (
-          <MicOff size={14} className="text-white/25 flex-shrink-0" />
+          <MicOff size={14} className="text-white/50 flex-shrink-0" />
         )}
         <div className="flex-1 h-2 rounded-full overflow-hidden bg-white/8">
           <div
@@ -140,10 +140,10 @@ export function MicrophoneSelector() {
             }}
           />
         </div>
-        <span className="text-xs font-mono text-white/30 w-9 text-right">{Math.round(level * 100)}%</span>
+        <span className="text-xs font-mono text-white/55 w-9 text-right">{Math.round(level * 100)}%</span>
       </div>
 
-      <p className="text-xs font-body text-white/30 leading-snug">
+      <p className="text-xs font-body text-white/55 leading-snug">
         {error
           ? `No se pudo usar el micrófono: ${error}`
           : loud
@@ -156,7 +156,7 @@ export function MicrophoneSelector() {
           const all = await navigator.mediaDevices.enumerateDevices();
           setDevices(all.filter((d) => d.kind === 'audioinput'));
         }}
-        className="flex items-center gap-1.5 text-xs font-body text-white/30 hover:text-white/60 transition-colors"
+        className="flex items-center gap-1.5 text-xs font-body text-white/55 hover:text-white/60 transition-colors"
       >
         <RefreshCw size={11} /> Actualizar lista
       </button>

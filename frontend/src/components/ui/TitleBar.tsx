@@ -14,7 +14,7 @@ export function TitleBar() {
   if (!api || fullscreen) return null;
 
   const btn =
-    'h-8 w-11 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors';
+    'h-8 w-11 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors';
   return (
     <div
       className="h-8 flex items-center justify-end flex-shrink-0 select-none border-b border-white/5 bg-surface-950/60"

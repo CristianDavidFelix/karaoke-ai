@@ -84,14 +84,14 @@ export function DuetResultModal({ song, mode, players, notSaved, onClose, onPlay
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="glass-strong rounded-3xl p-8 max-w-2xl w-full text-center"
+        className="panel-raised rounded-3xl p-8 max-w-2xl w-full text-center"
         initial={{ scale: 0.85, y: 30 }}
         animate={{ scale: 1, y: 0 }}
       >
         <div className="font-display font-black text-3xl text-white mb-1">
           {mode === 'versus' ? (winner === null ? '¡Empate!' : `¡Gana ${players[winner].name}!`) : `Juntos: ${team}%`}
         </div>
-        <div className="text-white/40 font-body text-sm mb-6">
+        <div className="text-white/60 font-body text-sm mb-6">
           {mode === 'versus' ? 'Versus' : 'Cooperativo'} · {song.title}
         </div>
 
@@ -110,7 +110,7 @@ export function DuetResultModal({ song, mode, players, notSaved, onClose, onPlay
                 {sang(p) ? p.grade : '–'}
               </div>
               <div className="font-mono text-white text-lg">{p.accuracy}%</div>
-              <div className="text-xs font-body text-white/40 mt-2 space-y-0.5">
+              <div className="text-xs font-body text-white/60 mt-2 space-y-0.5">
                 <div>
                   Entrega {p.effort}% · Melodía {p.contour}%
                 </div>

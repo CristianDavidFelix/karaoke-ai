@@ -16,11 +16,9 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <div className="w-16 h-16 rounded-2xl gradient-brand flex items-center justify-center mb-4 neon-glow-purple text-white">
-        {icon}
-      </div>
+      <div className="w-16 h-16 rounded-2xl badge-sing flex items-center justify-center mb-4 text-ink">{icon}</div>
       <h3 className="font-display font-semibold text-xl text-white mb-2">{title}</h3>
-      {description && <p className="text-white/40 font-body text-sm max-w-xs mb-6">{description}</p>}
+      {description && <p className="text-white/60 font-body text-sm max-w-xs mb-6">{description}</p>}
       {action}
     </motion.div>
   );

@@ -13,7 +13,7 @@ interface ProgressBarProps {
 export function ProgressBar({
   value,
   height = 4,
-  color = 'linear-gradient(90deg, #5050ff, #ff3d9a)',
+  color = '#ffd23f',
   bg = 'rgba(255,255,255,0.08)',
   animated = true,
   className = '',

@@ -150,18 +150,18 @@ export function AddSongPage() {
     <div className="h-full overflow-y-auto no-scrollbar px-6 py-6">
       <div className="max-w-2xl mx-auto">
         <h1 className="font-display font-bold text-3xl text-white mb-1">Agregar canción</h1>
-        <p className="text-white/40 text-sm font-body mb-6">
+        <p className="text-white/60 text-sm font-body mb-6">
           Importa desde YouTube o sube un archivo. La IA separa la voz y prepara la letra sola.
         </p>
 
         {/* ── Mode tabs ───────────────────────────────────────────────── */}
-        <div className="glass rounded-xl p-1 flex gap-1 mb-6">
+        <div className="panel rounded-xl p-1 flex gap-1 mb-6">
           {(['youtube', 'upload'] as Mode[]).map((m) => (
             <button
               key={m}
               onClick={() => setMode(m)}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-body font-medium transition-all ${
-                mode === m ? 'bg-brand-500/20 text-brand-300' : 'text-white/40 hover:text-white/70'
+                mode === m ? 'bg-brand-500/20 text-brand-300' : 'text-white/60 hover:text-white/70'
               }`}
             >
               {m === 'youtube' ? <Youtube size={15} /> : <Upload size={15} />}
@@ -197,7 +197,7 @@ export function AddSongPage() {
                   spellCheck={false}
                   placeholder={'https://youtube.com/watch?v=...\nhttps://youtube.com/watch?v=...'}
                   className="w-full px-3 py-2.5 rounded-xl bg-white/5 border border-white/10
-                           font-mono text-xs text-white placeholder:text-white/20 resize-y
+                           font-mono text-xs text-white placeholder:text-white/50 resize-y
                            focus:outline-none focus:border-brand-500/60"
                 />
                 {ytCount > 1 && (
@@ -282,7 +282,7 @@ export function AddSongPage() {
                           ? uploadFiles[0].name
                           : `${uploadFiles.length} archivos seleccionados`}
                       </div>
-                      <div className="text-white/40 text-xs font-body">
+                      <div className="text-white/60 text-xs font-body">
                         {(uploadFiles.reduce((t, f) => t + f.size, 0) / 1024 / 1024).toFixed(1)} MB en total
                         {uploadFiles.length > 1 && ' · el título sale del nombre de cada archivo'}
                       </div>
@@ -294,16 +294,16 @@ export function AddSongPage() {
                         setUploadFiles([]);
                         setUploadTitle('');
                       }}
-                      className="ml-2 text-white/30 hover:text-white/60 shrink-0"
+                      className="ml-2 text-white/55 hover:text-white/60 shrink-0"
                     >
                       <X size={15} />
                     </button>
                   </div>
                 ) : (
                   <>
-                    <Music2 size={32} className="text-white/20 mx-auto mb-3" />
+                    <Music2 size={32} className="text-white/50 mx-auto mb-3" />
                     <div className="text-white/50 font-body mb-1">Arrastra aquí tus archivos de audio</div>
-                    <div className="text-white/25 text-xs font-body">MP3 · FLAC · WAV · M4A · varios a la vez</div>
+                    <div className="text-white/50 text-xs font-body">MP3 · FLAC · WAV · M4A · varios a la vez</div>
                   </>
                 )}
               </div>
@@ -352,7 +352,7 @@ export function AddSongPage() {
               <CheckCircle2 size={18} className="text-green-400 flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-body font-medium text-green-300 text-sm">Procesando</div>
-                <div className="text-white/40 text-xs font-body mt-0.5">
+                <div className="text-white/60 text-xs font-body mt-0.5">
                   La separación de voz y la letra se preparan en segundo plano (2-10 min). Puedes seguir usando la app
                   mientras tanto.
                 </div>
@@ -374,16 +374,16 @@ export function AddSongPage() {
 
         {/* ── Pipeline info ────────────────────────────────────────────── */}
         <div className="mt-8">
-          <div className="text-white/30 text-xs font-body uppercase tracking-wider mb-3">Lo que hace la IA</div>
+          <div className="text-white/55 text-xs font-body uppercase tracking-wider mb-3">Lo que hace la IA</div>
           <div className="space-y-2">
             {PIPELINE_STEPS.map((s) => (
-              <div key={s.step} className="flex items-start gap-3 p-3 glass rounded-xl">
-                <div className="w-6 h-6 rounded-lg gradient-brand flex items-center justify-center text-xs font-display font-bold text-white flex-shrink-0">
+              <div key={s.step} className="flex items-start gap-3 p-3 panel rounded-xl">
+                <div className="w-6 h-6 rounded-lg badge-sing flex items-center justify-center text-xs font-display font-bold flex-shrink-0">
                   {s.step}
                 </div>
                 <div>
                   <div className="font-body font-medium text-white/80 text-sm">{s.label}</div>
-                  <div className="text-white/30 text-xs font-body">{s.desc}</div>
+                  <div className="text-white/55 text-xs font-body">{s.desc}</div>
                 </div>
               </div>
             ))}

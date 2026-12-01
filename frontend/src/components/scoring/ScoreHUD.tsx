@@ -16,7 +16,7 @@ function AccuracyBar({ value, label, color }: { value: number; label: string; co
   const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
   return (
     <div className="flex items-center gap-2">
-      <span className="text-white/40 text-xs font-body w-12">{label}</span>
+      <span className="text-white/60 text-xs font-body w-12">{label}</span>
       <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
         <motion.div
           className="h-full rounded-full"
@@ -34,13 +34,13 @@ export function ScoreHUD({ scoreData, micEnabled, voiceDetected = false, name, c
   const { total, combo, recentAvg, pitchAccuracy } = scoreData;
   const isCombo = combo >= 5;
 
-  const micColor = !micEnabled ? 'text-white/20' : voiceDetected ? 'text-green-400' : 'text-amber-400';
+  const micColor = !micEnabled ? 'text-white/50' : voiceDetected ? 'text-green-400' : 'text-amber-400';
   const dotColor = !micEnabled ? 'bg-white/10' : voiceDetected ? 'bg-green-400 animate-pulse' : 'bg-amber-400';
   const micLabel = !micEnabled ? 'Micrófono apagado' : voiceDetected ? 'Cantando…' : 'Escuchando…';
 
   return (
     <motion.div
-      className="glass-strong rounded-2xl p-4 min-w-[180px]"
+      className="panel-raised rounded-2xl p-4 min-w-[180px]"
       style={color ? { borderTop: `3px solid ${color}` } : undefined}
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
@@ -52,7 +52,7 @@ export function ScoreHUD({ scoreData, micEnabled, voiceDetected = false, name, c
       )}
       {/* Score */}
       <div className="mb-3">
-        <div className="text-white/30 text-xs font-body uppercase tracking-wider mb-0.5">Puntos</div>
+        <div className="text-white/55 text-xs font-body uppercase tracking-wider mb-0.5">Puntos</div>
         <motion.div
           key={Math.floor(total / 500)}
           className="font-display font-bold text-2xl text-white tabular-nums"
@@ -83,7 +83,7 @@ export function ScoreHUD({ scoreData, micEnabled, voiceDetected = false, name, c
       {/* Accuracy bars */}
       {micEnabled && (
         <div className="space-y-1.5 mb-3">
-          <AccuracyBar value={recentAvg} label="Ahora" color="#5050ff" />
+          <AccuracyBar value={recentAvg} label="Ahora" color="#ffd23f" />
           <AccuracyBar value={pitchAccuracy} label="Afinación" color="#00ff88" />
         </div>
       )}
@@ -97,7 +97,7 @@ export function ScoreHUD({ scoreData, micEnabled, voiceDetected = false, name, c
 
       {/* Hint when mic is on but score is still 0 */}
       {micEnabled && !voiceDetected && total === 0 && (
-        <div className="mt-2 text-white/25 text-xs font-body leading-tight">
+        <div className="mt-2 text-white/50 text-xs font-body leading-tight">
           Points count when
           <br />
           you sing notes

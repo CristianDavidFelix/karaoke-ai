@@ -28,7 +28,7 @@ export function MiniPlayer() {
         <motion.div
           className="h-full"
           style={{
-            background: 'linear-gradient(90deg, #5050ff, #ff3d9a)',
+            background: '#ffd23f',
             width: `${progress * 100}%`,
           }}
           transition={{ duration: 0.2 }}
@@ -49,8 +49,8 @@ export function MiniPlayer() {
           {thumbnailSrc ? (
             <img src={thumbnailSrc} alt={currentSong.title} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full gradient-brand flex items-center justify-center">
-              <Music2 size={16} className="text-white/60" />
+            <div className="w-full h-full badge-sing flex items-center justify-center">
+              <Music2 size={16} className="text-ink/70" />
             </div>
           )}
         </div>
@@ -58,24 +58,24 @@ export function MiniPlayer() {
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="font-body font-medium text-sm text-white truncate">{currentSong.title}</div>
-          <div className="font-body text-xs text-white/40 truncate">{currentSong.artist}</div>
+          <div className="font-body text-xs text-white/60 truncate">{currentSong.artist}</div>
         </div>
 
         {/* Time */}
-        <div className="text-xs font-mono text-white/30 flex-shrink-0">
+        <div className="text-xs font-mono text-white/55 flex-shrink-0">
           {formatDuration(position)} / {formatDuration(currentSong.duration)}
         </div>
 
         {/* Open player */}
         <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
           <button
-            className="w-9 h-9 rounded-full gradient-brand flex items-center justify-center"
+            className="w-9 h-9 rounded-full badge-sing flex items-center justify-center"
             onClick={(e) => {
               e.stopPropagation();
               navigate(`/play/${currentSong.id}`);
             }}
           >
-            <ChevronUp size={16} className="text-white" />
+            <ChevronUp size={16} className="text-ink" />
           </button>
         </div>
       </div>

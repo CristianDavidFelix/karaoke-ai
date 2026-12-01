@@ -81,7 +81,7 @@ export function ProfilesPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-display font-bold text-3xl text-white">Profiles</h1>
-          <p className="text-white/40 text-sm font-body mt-0.5">Elige quién canta para guardar sus puntajes</p>
+          <p className="text-white/60 text-sm font-body mt-0.5">Elige quién canta para guardar sus puntajes</p>
         </div>
         <Button variant="primary" size="sm" icon={<Plus size={14} />} onClick={() => setShowCreate(true)}>
           Nuevo perfil
@@ -108,10 +108,10 @@ export function ProfilesPage() {
               <motion.div
                 key={profile.id}
                 layout
-                className={`glass rounded-2xl p-5 cursor-pointer transition-all ${
+                className={`panel rounded-2xl p-5 cursor-pointer transition-all ${
                   active ? '' : 'hover:bg-white/[0.06]'
                 }`}
-                style={active ? { border: '1px solid rgba(80,80,255,0.45)', background: 'rgba(80,80,255,0.12)' } : {}}
+                style={active ? { border: '1px solid rgba(47,107,255,0.6)', background: 'rgba(47,107,255,0.16)' } : {}}
                 onClick={() => {
                   setProfileId(profile.id);
                   toast.info(`Ahora canta ${profile.name}`);
@@ -124,15 +124,15 @@ export function ProfilesPage() {
                 </div>
 
                 <div className="font-display font-semibold text-white text-sm mb-0.5">{profile.name}</div>
-                <div className="text-white/30 text-xs font-body mb-3">Nivel {profile.level}</div>
+                <div className="text-white/55 text-xs font-body mb-3">Nivel {profile.level}</div>
 
                 {/* Stats */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs text-white/40">
+                  <div className="flex items-center gap-2 text-xs text-white/60">
                     <Trophy size={11} className="text-amber-400" />
                     <span>{formatScore(profile.total_score)} pts</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-white/40">
+                  <div className="flex items-center gap-2 text-xs text-white/60">
                     <Music2 size={11} className="text-brand-400" />
                     <span>
                       {profile.songs_sung} {profile.songs_sung === 1 ? 'canción cantada' : 'canciones cantadas'}
@@ -142,7 +142,7 @@ export function ProfilesPage() {
 
                 {/* XP bar */}
                 <div className="mt-3">
-                  <div className="flex justify-between text-xs text-white/25 font-mono mb-1">
+                  <div className="flex justify-between text-xs text-white/50 font-mono mb-1">
                     <span>XP</span>
                     <span>{profile.xp % 1000}/1000</span>
                   </div>
@@ -159,7 +159,7 @@ export function ProfilesPage() {
                     e.stopPropagation();
                     setStatsFor(profile.id);
                   }}
-                  className="mt-3 w-full text-xs font-body text-brand-300 hover:text-white glass rounded-lg py-1.5 transition-colors"
+                  className="mt-3 w-full text-xs font-body text-brand-300 hover:text-white panel rounded-lg py-1.5 transition-colors"
                 >
                   🏅 Logros y estadísticas
                 </button>
@@ -178,7 +178,7 @@ export function ProfilesPage() {
                       if (profileId === profile.id) setProfileId('default');
                       deleteProfile.mutate(profile.id);
                     }}
-                    className="mt-3 text-white/15 hover:text-red-400 transition-colors text-xs font-body flex items-center gap-1"
+                    className="mt-3 text-white/50 hover:text-red-400 transition-colors text-xs font-body flex items-center gap-1"
                   >
                     <X size={10} /> Archivar
                   </button>
@@ -221,7 +221,7 @@ export function ProfilesPage() {
           </div>
 
           {/* Preview */}
-          <div className="flex items-center gap-3 p-3 glass rounded-xl">
+          <div className="flex items-center gap-3 p-3 panel rounded-xl">
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center font-display font-black text-xl text-white"
               style={{ background: newColor }}
@@ -230,7 +230,7 @@ export function ProfilesPage() {
             </div>
             <div>
               <div className="font-display font-semibold text-white">{newName || 'Nombre del perfil'}</div>
-              <div className="text-white/30 text-xs">Nivel 1 · 0 pts</div>
+              <div className="text-white/55 text-xs">Nivel 1 · 0 pts</div>
             </div>
           </div>
 

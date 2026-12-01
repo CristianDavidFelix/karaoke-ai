@@ -18,7 +18,7 @@ export function SectionHeader({ title, icon, action, count }: SectionHeaderProps
         {icon && <span className="text-brand-400">{icon}</span>}
         <h2 className="font-display font-semibold text-base text-white">{title}</h2>
         {count !== undefined && (
-          <span className="text-xs font-mono text-white/30 bg-white/5 px-1.5 py-0.5 rounded-md">{count}</span>
+          <span className="text-xs font-mono text-white/55 bg-white/5 px-1.5 py-0.5 rounded-md">{count}</span>
         )}
       </div>
       {action && <div>{action}</div>}
@@ -36,7 +36,7 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; 
   processing: { label: 'Procesando', color: 'text-blue-300', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
   ready: { label: 'Lista', color: 'text-green-300', bg: 'bg-green-500/10', border: 'border-green-500/20' },
   error: { label: 'Error', color: 'text-red-300', bg: 'bg-red-500/10', border: 'border-red-500/20' },
-  archived: { label: 'Archivada', color: 'text-white/40', bg: 'bg-white/5', border: 'border-white/10' },
+  archived: { label: 'Archivada', color: 'text-white/60', bg: 'bg-white/5', border: 'border-white/10' },
 };
 
 export function SongStatusBadge({ status }: SongStatusBadgeProps) {
@@ -111,7 +111,7 @@ export function Toaster() {
         {toasts.map((toast) => (
           <motion.div
             key={toast.id}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl glass-strong shadow-lg pointer-events-auto max-w-xs"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl panel-raised shadow-lg pointer-events-auto max-w-xs"
             initial={{ opacity: 0, x: 40, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 40, scale: 0.9 }}
@@ -121,7 +121,7 @@ export function Toaster() {
             <span className="text-sm font-body text-white flex-1">{toast.message}</span>
             <button
               onClick={() => remove(toast.id)}
-              className="text-white/30 hover:text-white/60 transition-colors flex-shrink-0"
+              className="text-white/55 hover:text-white/60 transition-colors flex-shrink-0"
             >
               <X size={13} />
             </button>

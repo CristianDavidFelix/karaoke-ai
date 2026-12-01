@@ -20,7 +20,7 @@ export function QueuePage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="font-display font-bold text-3xl text-white">Cola</h1>
-          <p className="text-white/40 text-sm font-body mt-0.5">
+          <p className="text-white/60 text-sm font-body mt-0.5">
             {queue.items.length} {queue.items.length === 1 ? 'canción en espera' : 'canciones en espera'}
           </p>
         </div>
@@ -80,10 +80,10 @@ export function QueuePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: 40 }}
                   transition={{ delay: idx * 0.03 }}
-                  className="flex items-center gap-3 glass rounded-xl px-3 py-2.5 group"
+                  className="flex items-center gap-3 panel rounded-xl px-3 py-2.5 group"
                 >
                   {/* Position */}
-                  <span className="w-6 text-center text-sm font-mono text-white/25">{idx + 1}</span>
+                  <span className="w-6 text-center text-sm font-mono text-white/50">{idx + 1}</span>
 
                   {/* Thumbnail */}
                   <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 relative">
@@ -91,7 +91,7 @@ export function QueuePage() {
                       <img src={thumb} alt={item.title} className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full bg-white/8 flex items-center justify-center">
-                        <Music2 size={16} className="text-white/30" />
+                        <Music2 size={16} className="text-white/55" />
                       </div>
                     )}
                     <button
@@ -108,7 +108,7 @@ export function QueuePage() {
                       {item.title || 'Sin título'}
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-white/30 font-body truncate">{item.artist || ''}</span>
+                      <span className="text-xs text-white/55 font-body truncate">{item.artist || ''}</span>
                       {item.profile_name && (
                         <span
                           className="text-xs font-body px-1.5 py-0.5 rounded-full flex items-center gap-1"
@@ -123,13 +123,13 @@ export function QueuePage() {
 
                   {/* Duration */}
                   {(item.duration ?? 0) > 0 && (
-                    <span className="text-xs font-mono text-white/25">{formatDuration(item.duration!)}</span>
+                    <span className="text-xs font-mono text-white/50">{formatDuration(item.duration!)}</span>
                   )}
 
                   {/* Remove */}
                   <button
                     onClick={() => queue.remove(item.id)}
-                    className="text-white/20 hover:text-red-400 transition-colors p-1"
+                    className="text-white/50 hover:text-red-400 transition-colors p-1"
                   >
                     <X size={14} />
                   </button>

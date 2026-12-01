@@ -1,0 +1,7 @@
+node_modules/
+dist/
+electron/renderer/
+ai-services/
+package-lock.json
+*.md
+*.html

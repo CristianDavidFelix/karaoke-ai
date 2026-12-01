@@ -1,0 +1,15 @@
+line-length = 120
+target-version = "py310"
+include = ["ai-services/**/*.py", "tests/**/*.py"]
+
+[lint]
+# pyflakes, pycodestyle errors and import sorting
+select = ["E4", "E7", "E9", "F", "I"]
+# `l` for a lyric line is used consistently across the lyrics code
+ignore = ["E741"]
+
+[lint.per-file-ignores]
+# the self-checks stub heavy modules in sys.modules before importing the code under test
+"tests/*.py" = ["E402"]
+# stdout is switched to UTF-8 before anything else is imported (Windows consoles)
+"ai-services/main.py" = ["E402"]

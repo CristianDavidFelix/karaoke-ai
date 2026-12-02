@@ -1,6 +1,6 @@
 # KaraokeAI
 
-**Convierte cualquier canción en karaoke desde tu propia computadora.** Quita la voz, sincroniza la letra palabra por palabra y te pone puntaje en vivo mientras cantas. La IA corre en tu equipo: no hay nube, cuentas ni suscripciones.
+**Convierte las canciones que importas en karaoke, desde tu propia computadora.** Quita la voz, sincroniza la letra palabra por palabra (con un editor para corregirla cuando falla) y te pone puntaje en vivo mientras cantas. El procesamiento con IA corre en tu equipo: no hay nube, cuentas ni suscripciones. Para buscar la letra, envía el título y el artista a LrcLib.
 
 [English](README.md)
 

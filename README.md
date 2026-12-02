@@ -1,6 +1,6 @@
 # KaraokeAI
 
-**Turn any song into a karaoke track on your own computer.** It removes the vocals, syncs the lyrics word by word, and scores your singing live. The AI runs locally, so there's no cloud service, account, or subscription.
+**Turn the songs you import into karaoke tracks, on your own computer.** It removes the vocals, syncs the lyrics word by word (with an editor for when it gets them wrong), and scores your singing live. The AI processing runs locally, so there's no cloud service, account, or subscription.
 
 [Español](README.es.md)
 
@@ -184,8 +184,8 @@ Your data (library, SQLite database, logs, model cache, and backups) lives in `~
 
 ## Technical decisions
 
-### Why everything runs locally
-- **Privacy:** your microphone audio and your music library never leave the machine.
+### Why the processing runs locally
+- **Privacy:** your microphone audio and your music files stay on your machine. Lyric lookups send the song title and artist to LrcLib; the full list of what uses the network is below.
 - **Cost:** vocal separation and transcription are heavy jobs. Doing them per song on a cloud GPU would mean running a server and paying for it, which makes no sense for a home app.
 - **Latency:** live scoring compares your voice with the melody several times a second. A local WebSocket keeps that delay low and predictable.
 - **It works offline** once a song is processed.
